@@ -1,7 +1,7 @@
 
 const { test, expect } = require('@playwright/test');
 
-test('Verify successful login', async ({ page }) => {
+test.only('Verify successful login', async ({ page }) => {
 
     // Step 1: Open application
     await page.goto('https://www.saucedemo.com/');
@@ -26,7 +26,7 @@ test('Verify successful login', async ({ page }) => {
 });
 
 
-test('Verify login with invalid password', async ({ page }) => {
+test.skip('Verify login with invalid password', async ({ page }) => {
 
     await page.goto('https://www.saucedemo.com/');
 
