@@ -1,4 +1,4 @@
-name: Playwright Tests
+name: Run Ad-hoc test
 on:
   #push:
   #  branches: [ main, master ]
