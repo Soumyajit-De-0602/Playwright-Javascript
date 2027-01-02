@@ -6,6 +6,7 @@ test('Verify multiple tabs', async ({ browser }) => {
     const page = await context.newPage()
 
     await page.goto("https://freelance-learn-automation.vercel.app/login")
+    await page.waitForLoadState() //wait till the fill state i.e. APIs are loaded completely
 
     const [newPage] = await Promise.all
     (
@@ -18,7 +19,7 @@ test('Verify multiple tabs', async ({ browser }) => {
 
     expect(newPage).toHaveURL("https://www.facebook.com/groups/256655817858291")
 
-    await newPage.locator('[name="email"]').fill("test@test.com")
+    await newPage.locator('[name="email"]').nth(1).fill("test@test.com")
     await newPage.waitForTimeout(3000)
     await newPage.close()
     await page.locator('[name="email1"]').fill("newemail@email.com")
